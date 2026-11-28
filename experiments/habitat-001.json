@@ -1,0 +1,56 @@
+{
+  "queries": [
+    {
+      "question": "Which word is written on Aster's tag?",
+      "decision": "pearl",
+      "retrieved": null,
+      "answer": "pearl"
+    },
+    {
+      "question": "What color is Milo's box?",
+      "decision": "Search",
+      "retrieved": "gold",
+      "answer": "gold"
+    },
+    {
+      "question": "What is your name?",
+      "decision": "Lint",
+      "retrieved": null,
+      "answer": "Lint"
+    }
+  ],
+  "dream_plan": {
+    "candidates": {
+      "fern": {
+        "jade": [
+          "dawn",
+          "dusk",
+          "noon"
+        ]
+      }
+    },
+    "deferred": {
+      "ash": {
+        "reason": "insufficient distinct sources",
+        "evidence": {
+          "gold": [
+            "dawn"
+          ]
+        }
+      },
+      "reed": {
+        "reason": "conflict",
+        "evidence": {
+          "blue": [
+            "noon"
+          ],
+          "red": [
+            "dawn"
+          ]
+        }
+      }
+    }
+  },
+  "checkpoint_hash": "19e122809dcddfaccbfc0f03b03cad7b05e0c8b99b3f63b8cb41f9659626a383",
+  "weights_unchanged": true
+}
