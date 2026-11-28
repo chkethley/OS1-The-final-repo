@@ -1,7 +1,23 @@
 __pycache__/
-*.pt
-*.sqlite
-*.sqlite-*
-*.zip
+*.py[cod]
+*.egg-info/
 .venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
 .env
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.sqlite*
+*.db
+*.db-*
+*.zip
+*.jsonl
+*.log
+/transcripts/
+# Only these reproducible, untrained package resources belong in Git.
+!/src/os1/fixtures/search-demo.pt
+!/src/os1/fixtures/seeded-init.pt
