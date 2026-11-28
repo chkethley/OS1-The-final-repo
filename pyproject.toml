@@ -1,0 +1,39 @@
+[build-system]
+requires = ["uv_build==0.13.9"]
+build-backend = "uv_build"
+
+[project]
+name = "os1"
+version = "0.1.0"
+description = "CPU-first character Transformer runtime, memory bank and bounded habitat"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy==2.2.6",
+    "torch==2.9.1+cpu; sys_platform == 'linux' or sys_platform == 'win32'",
+    "torch==2.9.1; sys_platform == 'darwin'",
+]
+
+[project.scripts]
+os1 = "os1.cli:main"
+
+[tool.uv]
+environments = [
+    "sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')",
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[tool.uv.build-backend]
+source-include = [
+    "chat.py", "habitat.py", "memory.py", "model.py", "requirements.txt", "uv.lock",
+    "GROWTH.md", "docs/*.md", "tests/*.py", "tools/*.py", "tools/test_clean_install.sh",
+]
